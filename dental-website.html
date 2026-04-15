@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PureSmile Dental — Premier Dental Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple-950: #0d0a1a;
+    --purple-900: #130e2b;
+    --purple-850: #1a1240;
+    --purple-800: #221755;
+    --purple-700: #2e2070;
+    --purple-600: #3d2b8a;
+    --purple-500: #5438b0;
+    --purple-400: #7358cc;
+    --purple-300: #9b82e0;
+    --purple-200: #c4b5f0;
+    --purple-100: #e6dffa;
+    --purple-50: #f5f2ff;
+    --accent-gold: #d4a843;
+    --accent-mint: #4ecdc4;
+    --white: #ffffff;
+    --text-muted: rgba(196, 181, 240, 0.7);
+    --card-bg: rgba(34, 23, 85, 0.5);
+    --card-border: rgba(147, 130, 224, 0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--purple-950);
+    color: var(--purple-100);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--purple-900); }
+  ::-webkit-scrollbar-thumb { background: var(--purple-500); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(13, 10, 26, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(147, 130, 224, 0.08);
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    padding: 0.9rem 5%;
+    background: rgba(13, 10, 26, 0.97);
+    box-shadow: 0 4px 40px rgba(84, 56, 176, 0.15);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--purple-500), var(--accent-mint));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .logo-text span { color: var(--accent-mint); }
+  .nav-links {
+    display: flex; align-items: center; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--purple-200); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1.5px; background: var(--accent-mint);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple-500), var(--purple-400));
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem; border-radius: 50px;
+    font-weight: 500 !important; font-size: 0.88rem !important;
+    box-shadow: 0 4px 20px rgba(84, 56, 176, 0.4);
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover {
+    background: linear-gradient(135deg, var(--purple-400), var(--accent-mint)) !important;
+    box-shadow: 0 6px 28px rgba(84, 56, 176, 0.6) !important;
+    transform: translateY(-1px);
+  }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--purple-200); border-radius: 2px;
+    transition: all 0.3s;
+    display: block;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 5% 5rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.35;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: var(--purple-600);
+    top: -100px; right: -150px;
+    animation: drift1 12s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: #1a6b64;
+    bottom: 0; left: -100px;
+    animation: drift2 10s ease-in-out infinite alternate;
+  }
+  .orb-3 {
+    width: 250px; height: 250px;
+    background: var(--purple-400);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    opacity: 0.15;
+  }
+  @keyframes drift1 { to { transform: translate(-30px, 40px); } }
+  @keyframes drift2 { to { transform: translate(40px, -30px); } }
+
+  /* Grid lines background */
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(147,130,224,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(147,130,224,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    max-width: 1200px; width: 100%;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(84,56,176,0.2);
+    border: 1px solid rgba(147,130,224,0.25);
+    border-radius: 50px; padding: 0.4rem 1rem;
+    font-size: 0.8rem; color: var(--accent-mint);
+    font-weight: 500; letter-spacing: 0.04em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-mint);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+    font-weight: 700; line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--purple-300), var(--accent-mint));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.7; margin: 1.5rem 0 2.5rem;
+    max-width: 480px; font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 1.2rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple-500) 0%, var(--accent-mint) 100%);
+    color: var(--white); padding: 0.85rem 2rem;
+    border-radius: 50px; font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 8px 32px rgba(84,56,176,0.5);
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(84,56,176,0.65);
+    filter: brightness(1.05);
+  }
+  .btn-outline {
+    color: var(--purple-200); padding: 0.85rem 1.8rem;
+    border-radius: 50px; font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; border: 1px solid rgba(147,130,224,0.3);
+    transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(147,130,224,0.05);
+  }
+  .btn-outline:hover {
+    background: rgba(147,130,224,0.1);
+    border-color: rgba(147,130,224,0.5);
+    color: var(--white);
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid rgba(147,130,224,0.1);
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent-mint); }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; font-weight: 400; }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    animation: fadeRight 1s 0.2s ease both;
+  }
+  .hero-card-main {
+    background: linear-gradient(145deg, rgba(34,23,85,0.8), rgba(22,15,55,0.9));
+    border: 1px solid var(--card-border);
+    border-radius: 24px; padding: 2.5rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+  }
+  .tooth-icon {
+    width: 80px; height: 80px; margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--purple-500), var(--accent-mint));
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+  }
+  .hero-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--white); text-align: center; margin-bottom: 0.5rem;
+  }
+  .hero-card-sub { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  .services-mini {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .service-chip {
+    background: rgba(84,56,176,0.15);
+    border: 1px solid rgba(147,130,224,0.12);
+    border-radius: 10px; padding: 0.7rem 0.9rem;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; color: var(--purple-200);
+    transition: all 0.3s; cursor: default;
+  }
+  .service-chip:hover {
+    background: rgba(84,56,176,0.25);
+    border-color: rgba(147,130,224,0.3);
+    color: var(--white);
+  }
+  .chip-icon { font-size: 16px; }
+
+  /* Floating badge */
+  .float-badge {
+    position: absolute;
+    background: rgba(13,10,26,0.9);
+    border: 1px solid rgba(147,130,224,0.2);
+    border-radius: 14px; padding: 0.75rem 1.1rem;
+    backdrop-filter: blur(20px);
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    animation: float 4s ease-in-out infinite;
+  }
+  .float-badge.top-right {
+    top: -20px; right: -30px;
+    animation-delay: -2s;
+  }
+  .float-badge.bottom-left {
+    bottom: -15px; left: -25px;
+  }
+  .float-icon { font-size: 22px; }
+  .float-label { font-size: 0.75rem; color: var(--purple-200); line-height: 1.3; }
+  .float-label strong { color: var(--white); display: block; font-size: 0.85rem; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5%; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent-mint); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-tag::before {
+    content: ''; display: block;
+    width: 20px; height: 1.5px; background: var(--accent-mint);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; color: var(--white);
+    line-height: 1.15; letter-spacing: -0.02em;
+  }
+  .section-subtitle { font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; margin-top: 1rem; font-weight: 300; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--purple-900); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: linear-gradient(145deg, rgba(34,23,85,0.6), rgba(19,14,43,0.8));
+    border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 2rem;
+    transition: all 0.4s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(84,56,176,0.06) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(147,130,224,0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(147,130,224,0.1);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .svc-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 1.25rem;
+  }
+  .svc-icon.purple { background: rgba(84,56,176,0.25); }
+  .svc-icon.mint { background: rgba(78,205,196,0.15); }
+  .svc-icon.gold { background: rgba(212,168,67,0.15); }
+  .svc-icon.pink { background: rgba(236,72,153,0.15); }
+  .svc-title { font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
+  .svc-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+  .svc-price {
+    margin-top: 1.25rem; padding-top: 1rem;
+    border-top: 1px solid rgba(147,130,224,0.1);
+    font-size: 0.85rem; color: var(--purple-300);
+    font-weight: 500;
+  }
+  .svc-price strong { color: var(--accent-gold); font-size: 1.1rem; }
+
+  /* ── WHY US ── */
+  #why {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+    padding: 6rem 5%;
+  }
+  .why-features { display: flex; flex-direction: column; gap: 1.75rem; margin-top: 2.5rem; }
+  .why-feature {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+  .feature-icon-wrap {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: rgba(84,56,176,0.2);
+    border: 1px solid rgba(147,130,224,0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; transition: all 0.3s;
+  }
+  .why-feature:hover .feature-icon-wrap {
+    background: rgba(84,56,176,0.35);
+    border-color: rgba(147,130,224,0.35);
+    transform: scale(1.05);
+  }
+  .feature-title { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+  .feature-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+
+  .why-visual { position: relative; }
+  .why-img-card {
+    background: linear-gradient(145deg, rgba(34,23,85,0.7), rgba(19,14,43,0.9));
+    border: 1px solid var(--card-border);
+    border-radius: 28px; padding: 3rem 2.5rem;
+    text-align: center; position: relative;
+  }
+  .big-tooth { font-size: 80px; filter: drop-shadow(0 0 20px rgba(78,205,196,0.3)); }
+  .why-circles {
+    position: absolute; top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border: 2px dashed rgba(147,130,224,0.15);
+    border-radius: 50%; animation: spin 20s linear infinite;
+  }
+  .why-circles::after {
+    content: ''; position: absolute; inset: 15px;
+    border: 1px solid rgba(78,205,196,0.1);
+    border-radius: 50%;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .why-metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+  }
+  .metric-card {
+    background: rgba(84,56,176,0.1);
+    border: 1px solid rgba(147,130,224,0.1);
+    border-radius: 14px; padding: 1.25rem;
+    text-align: center; transition: all 0.3s;
+  }
+  .metric-card:hover {
+    background: rgba(84,56,176,0.2);
+    border-color: rgba(147,130,224,0.25);
+  }
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--white);
+  }
+  .metric-num span { color: var(--accent-mint); }
+  .metric-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── TEAM ── */
+  #team { background: var(--purple-900); }
+  .team-header { text-align: center; margin-bottom: 3.5rem; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .team-card {
+    background: linear-gradient(145deg, rgba(34,23,85,0.6), rgba(19,14,43,0.8));
+    border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 2rem;
+    text-align: center; transition: all 0.4s;
+  }
+  .team-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(147,130,224,0.3);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .team-avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    margin: 0 auto 1.25rem;
+    background: linear-gradient(135deg, var(--purple-600), var(--purple-400));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    border: 3px solid rgba(147,130,224,0.2);
+  }
+  .team-name { font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.25rem; }
+  .team-role { font-size: 0.82rem; color: var(--accent-mint); font-weight: 500; margin-bottom: 1rem; }
+  .team-bio { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { overflow: hidden; }
+  .test-header { text-align: center; margin-bottom: 3.5rem; }
+  .test-track {
+    display: flex; gap: 1.5rem;
+    animation: scrollTrack 30s linear infinite;
+    width: max-content;
+  }
+  .test-track:hover { animation-play-state: paused; }
+  .test-wrapper { overflow: hidden; mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%); }
+  @keyframes scrollTrack { to { transform: translateX(-50%); } }
+  .test-card {
+    width: 320px; flex-shrink: 0;
+    background: linear-gradient(145deg, rgba(34,23,85,0.6), rgba(19,14,43,0.8));
+    border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 1.75rem;
+  }
+  .stars { color: var(--accent-gold); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .test-text { font-size: 0.9rem; color: var(--purple-200); line-height: 1.7; font-weight: 300; font-style: italic; margin-bottom: 1.25rem; }
+  .test-author { display: flex; align-items: center; gap: 10px; }
+  .test-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-500), var(--purple-300));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: var(--white);
+    flex-shrink: 0;
+  }
+  .test-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+  .test-detail { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── BOOKING ── */
+  #booking { background: var(--purple-900); }
+  .booking-inner {
+    max-width: 900px; margin: 0 auto;
+  }
+  .booking-header { text-align: center; margin-bottom: 3rem; }
+  .booking-form {
+    background: linear-gradient(145deg, rgba(34,23,85,0.6), rgba(19,14,43,0.8));
+    border: 1px solid var(--card-border);
+    border-radius: 24px; padding: 3rem;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .form-group {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  label {
+    font-size: 0.83rem; font-weight: 500;
+    color: var(--purple-300); letter-spacing: 0.02em;
+  }
+  input, select, textarea {
+    background: rgba(13,10,26,0.6);
+    border: 1px solid rgba(147,130,224,0.15);
+    border-radius: 12px; padding: 0.85rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; color: var(--white);
+    transition: all 0.3s; outline: none;
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(147,130,224,0.35); }
+  input:focus, select:focus, textarea:focus {
+    border-color: rgba(147,130,224,0.5);
+    background: rgba(34,23,85,0.4);
+    box-shadow: 0 0 0 3px rgba(84,56,176,0.15);
+  }
+  select option { background: var(--purple-900); }
+  textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+  .time-slots {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 8px; margin-top: 4px;
+  }
+  .time-slot {
+    padding: 0.6rem; border-radius: 10px;
+    border: 1px solid rgba(147,130,224,0.15);
+    background: rgba(13,10,26,0.4);
+    color: var(--purple-300); font-size: 0.83rem;
+    text-align: center; cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+  .time-slot:hover {
+    border-color: rgba(147,130,224,0.35);
+    background: rgba(84,56,176,0.15);
+    color: var(--white);
+  }
+  .time-slot.selected {
+    background: linear-gradient(135deg, rgba(84,56,176,0.4), rgba(78,205,196,0.2));
+    border-color: var(--accent-mint);
+    color: var(--white);
+  }
+  .time-slot.unavailable {
+    opacity: 0.3; cursor: not-allowed;
+    text-decoration: line-through;
+  }
+  .form-submit {
+    margin-top: 2rem; text-align: center;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--purple-500) 0%, var(--accent-mint) 100%);
+    color: var(--white); padding: 1rem 3rem;
+    border-radius: 50px; font-size: 1rem; font-weight: 600;
+    border: none; cursor: pointer; letter-spacing: 0.02em;
+    box-shadow: 0 8px 32px rgba(84,56,176,0.5);
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(84,56,176,0.65);
+    filter: brightness(1.05);
+  }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* Step indicator */
+  .form-steps {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; margin-bottom: 2.5rem;
+  }
+  .step {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid rgba(147,130,224,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
+    transition: all 0.4s; background: var(--purple-900);
+  }
+  .step.active .step-circle {
+    background: linear-gradient(135deg, var(--purple-500), var(--accent-mint));
+    border-color: transparent; color: var(--white);
+    box-shadow: 0 0 20px rgba(84,56,176,0.5);
+  }
+  .step.done .step-circle {
+    background: rgba(78,205,196,0.15);
+    border-color: var(--accent-mint); color: var(--accent-mint);
+  }
+  .step-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+  .step.active .step-label { color: var(--accent-mint); }
+  .step-line {
+    flex: 1; height: 2px; background: rgba(147,130,224,0.1);
+    margin: 0 8px; margin-bottom: 22px; min-width: 40px;
+    transition: background 0.4s;
+  }
+  .step-line.done { background: rgba(78,205,196,0.3); }
+
+  /* ── CONTACT ── */
+  #contact { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; padding: 6rem 5%; }
+  .contact-info {}
+  .contact-items { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; border-radius: 16px;
+    border: 1px solid rgba(147,130,224,0.08);
+    background: rgba(34,23,85,0.2);
+    transition: all 0.3s;
+  }
+  .contact-item:hover {
+    background: rgba(34,23,85,0.4);
+    border-color: rgba(147,130,224,0.2);
+  }
+  .ci-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(84,56,176,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .ci-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .ci-val { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+
+  .map-placeholder {
+    background: linear-gradient(145deg, rgba(34,23,85,0.6), rgba(19,14,43,0.8));
+    border: 1px solid var(--card-border);
+    border-radius: 24px; overflow: hidden;
+    height: 400px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .map-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(84,56,176,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(84,56,176,0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .map-pin {
+    position: relative; z-index: 1; text-align: center;
+  }
+  .map-pin p { font-size: 1rem; color: var(--purple-300); margin-top: 0.5rem; }
+  .pin-pulse {
+    position: absolute; width: 40px; height: 40px;
+    border-radius: 50%; background: rgba(78,205,196,0.15);
+    border: 2px solid rgba(78,205,196,0.3);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: ping 2s ease-in-out infinite;
+  }
+  @keyframes ping { 0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 70% { transform: translate(-50%,-50%) scale(2.5); opacity: 0; } }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--purple-950);
+    border-top: 1px solid rgba(147,130,224,0.08);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-top: 1rem; font-weight: 300; max-width: 260px; }
+  .footer-col-title { font-size: 0.82rem; font-weight: 600; color: var(--purple-200); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; font-weight: 300; }
+  .footer-links a:hover { color: var(--purple-200); }
+  .footer-bottom {
+    border-top: 1px solid rgba(147,130,224,0.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy { font-size: 0.82rem; color: var(--text-muted); font-weight: 300; }
+  .footer-socials { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    border: 1px solid rgba(147,130,224,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; text-decoration: none; color: var(--text-muted);
+    transition: all 0.3s; background: rgba(34,23,85,0.3);
+  }
+  .social-btn:hover {
+    background: rgba(84,56,176,0.3);
+    border-color: rgba(147,130,224,0.35);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  /* ── SUCCESS MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: linear-gradient(145deg, var(--purple-850), var(--purple-900));
+    border: 1px solid rgba(147,130,224,0.2);
+    border-radius: 24px; padding: 3rem;
+    max-width: 420px; width: 90%;
+    text-align: center;
+    transform: scale(0.85); transition: transform 0.4s;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+  .modal-overlay.show .modal-box { transform: scale(1); }
+  .modal-icon { font-size: 60px; margin-bottom: 1rem; display: block; animation: bounce 0.6s 0.2s ease both; }
+  @keyframes bounce { 0% { transform: scale(0); opacity: 0; } 70% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 0.75rem; }
+  .modal-sub { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+  .modal-close {
+    margin-top: 2rem;
+    background: rgba(84,56,176,0.2);
+    border: 1px solid rgba(147,130,224,0.2);
+    color: var(--purple-200); padding: 0.7rem 2rem;
+    border-radius: 50px; cursor: pointer; font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    transition: all 0.3s;
+  }
+  .modal-close:hover { background: rgba(84,56,176,0.4); color: var(--white); }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    display: none; position: fixed; top: 0; right: 0; bottom: 0;
+    width: 280px; background: var(--purple-900);
+    border-left: 1px solid rgba(147,130,224,0.1);
+    padding: 5rem 2rem 2rem;
+    flex-direction: column; gap: 1.5rem;
+    z-index: 999; transform: translateX(100%);
+    transition: transform 0.4s ease;
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    color: var(--purple-200); text-decoration: none;
+    font-size: 1.1rem; font-weight: 500; padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(147,130,224,0.08);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--white); }
+  .menu-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 998; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .menu-overlay.show { opacity: 1; pointer-events: all; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    #why { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 5%; }
+    .booking-form { padding: 1.75rem; }
+    .footer-top { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="logo">
+    <div class="logo-icon">🦷</div>
+    <span class="logo-text">Pure<span>Smile</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Appointment</a></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="menu-overlay" id="menuOverlay"></div>
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#why">About</a>
+  <a href="#team">Our Team</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="#booking" style="color: var(--accent-mint) !important;">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="grid-lines"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Karachi's Premier Dental Clinic
+      </div>
+      <h1>Your <em>Perfect Smile</em><br>Starts Here</h1>
+      <p class="hero-sub">Experience world-class dental care in a calm, modern environment. From routine checkups to complete smile transformations — we're with you every step of the way.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary">
+          📅 Book Appointment
+        </a>
+        <a href="#services" class="btn-outline">
+          Explore Services →
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">12<span>k+</span></div>
+          <div class="stat-label">Happy Patients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">15<span>+</span></div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4.9<span>★</span></div>
+          <div class="stat-label">Patient Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="tooth-icon">🦷</div>
+        <div class="hero-card-title">Complete Dental Care</div>
+        <div class="hero-card-sub">Tailored treatments for every smile</div>
+        <div class="services-mini">
+          <div class="service-chip"><span class="chip-icon">✨</span> Whitening</div>
+          <div class="service-chip"><span class="chip-icon">🔲</span> Aligners</div>
+          <div class="service-chip"><span class="chip-icon">🏆</span> Implants</div>
+          <div class="service-chip"><span class="chip-icon">👑</span> Crowns</div>
+          <div class="service-chip"><span class="chip-icon">🛡</span> Cleaning</div>
+          <div class="service-chip"><span class="chip-icon">💎</span> Veneers</div>
+        </div>
+      </div>
+      <div class="float-badge top-right">
+        <span class="float-icon">⭐</span>
+        <div class="float-label">
+          <strong>4.9 / 5.0</strong>
+          Based on 2,400+ reviews
+        </div>
+      </div>
+      <div class="float-badge bottom-left">
+        <span class="float-icon">🏥</span>
+        <div class="float-label">
+          <strong>ISO Certified</strong>
+          Clinic of the Year 2024
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Expert Dental<br>Services</h2>
+    </div>
+    <p class="section-subtitle" style="max-width:380px;">Advanced treatments delivered with precision, care, and a warm touch.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="svc-icon purple">✨</div>
+      <div class="svc-title">Teeth Whitening</div>
+      <div class="svc-desc">Professional-grade whitening that lifts stains and brightens your smile by up to 8 shades in a single session.</div>
+      <div class="svc-price">From <strong>Rs 8,000</strong></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon mint">🔲</div>
+      <div class="svc-title">Invisible Aligners</div>
+      <div class="svc-desc">Straighten your teeth discreetly with custom clear aligners — no wires, no brackets, just results.</div>
+      <div class="svc-price">From <strong>Rs 85,000</strong></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon gold">🏆</div>
+      <div class="svc-title">Dental Implants</div>
+      <div class="svc-desc">Permanent, natural-looking implants that restore function and confidence. Titanium-grade durability.</div>
+      <div class="svc-price">From <strong>Rs 45,000</strong></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon pink">💎</div>
+      <div class="svc-title">Porcelain Veneers</div>
+      <div class="svc-desc">Custom-crafted veneers that correct shape, color, and alignment for a magazine-worthy smile.</div>
+      <div class="svc-price">From <strong>Rs 15,000</strong></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon purple">🛡</div>
+      <div class="svc-title">Deep Cleaning</div>
+      <div class="svc-desc">Professional scaling and root planing to eliminate tartar, plaque, and bacteria for optimal gum health.</div>
+      <div class="svc-price">From <strong>Rs 3,500</strong></div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon mint">👑</div>
+      <div class="svc-title">Crowns & Bridges</div>
+      <div class="svc-desc">High-strength ceramic restorations that blend seamlessly with your natural teeth for lasting results.</div>
+      <div class="svc-price">From <strong>Rs 12,000</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<div id="why">
+  <div class="why-text reveal">
+    <div class="section-tag">Why PureSmile</div>
+    <h2 class="section-title">Care That Goes Beyond the Chair</h2>
+    <p class="section-subtitle">We combine clinical excellence with genuine compassion — because you deserve both.</p>
+    <div class="why-features">
+      <div class="why-feature">
+        <div class="feature-icon-wrap">🔬</div>
+        <div>
+          <div class="feature-title">Advanced Technology</div>
+          <div class="feature-desc">Digital X-rays, 3D scanning, and laser dentistry for precise, comfortable treatments with faster recovery.</div>
+        </div>
+      </div>
+      <div class="why-feature">
+        <div class="feature-icon-wrap">💊</div>
+        <div>
+          <div class="feature-title">Pain-Free Procedures</div>
+          <div class="feature-desc">Our gentle techniques and modern anesthesia ensure virtually painless visits, even for anxious patients.</div>
+        </div>
+      </div>
+      <div class="why-feature">
+        <div class="feature-icon-wrap">📋</div>
+        <div>
+          <div class="feature-title">Personalized Plans</div>
+          <div class="feature-desc">Every patient gets a tailored treatment roadmap built around their unique dental goals and lifestyle.</div>
+        </div>
+      </div>
+      <div class="why-feature">
+        <div class="feature-icon-wrap">💳</div>
+        <div>
+          <div class="feature-title">Flexible Financing</div>
+          <div class="feature-desc">Easy installment plans and insurance coordination so quality dental care is always within reach.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="why-visual reveal">
+    <div class="why-img-card">
+      <div class="why-circles"></div>
+      <div class="big-tooth">🦷</div>
+      <div style="margin-top: 1.5rem;">
+        <h3 style="font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.4rem; margin-bottom: 0.5rem;">Trusted Since 2009</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 300;">Serving Karachi with world-class dental excellence</p>
+      </div>
+      <div class="why-metrics">
+        <div class="metric-card">
+          <div class="metric-num">12k<span>+</span></div>
+          <div class="metric-label">Patients Treated</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">98<span>%</span></div>
+          <div class="metric-label">Satisfaction Rate</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">15<span>+</span></div>
+          <div class="metric-label">Specialists</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">24<span>/7</span></div>
+          <div class="metric-label">Emergency Care</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="team-header reveal">
+    <div class="section-tag">Meet the Experts</div>
+    <h2 class="section-title">Our Dental Specialists</h2>
+    <p class="section-subtitle" style="max-width: 480px; margin: 0 auto;">Board-certified professionals with decades of combined experience dedicated to your smile.</p>
+  </div>
+  <div class="team-grid reveal">
+    <div class="team-card">
+      <div class="team-avatar">👨‍⚕️</div>
+      <div class="team-name">Dr. Fahad Mirza</div>
+      <div class="team-role">Chief Dental Officer</div>
+      <div class="team-bio">15+ years in cosmetic dentistry. Fellowship at Harvard School of Dental Medicine. Specialist in smile design and full-mouth rehabilitation.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👩‍⚕️</div>
+      <div class="team-name">Dr. Sana Khurram</div>
+      <div class="team-role">Orthodontics Specialist</div>
+      <div class="team-bio">Expert in Invisalign and traditional braces. Has transformed over 3,000 smiles. Certified Invisalign Diamond Provider.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👨‍⚕️</div>
+      <div class="team-name">Dr. Bilal Hassan</div>
+      <div class="team-role">Oral Surgeon</div>
+      <div class="team-bio">Specialist in implants, extractions, and jaw surgery. Trained at Aga Khan University. Gentle approach for anxious patients.</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">👩‍⚕️</div>
+      <div class="team-name">Dr. Amna Tariq</div>
+      <div class="team-role">Pediatric Dentist</div>
+      <div class="team-bio">Creating positive dental experiences for children since 2012. Child-friendly approach making every visit fun and stress-free.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-header reveal">
+    <div class="section-tag">Patient Stories</div>
+    <h2 class="section-title">What Our Patients Say</h2>
+  </div>
+  <div class="test-wrapper reveal">
+    <div class="test-track" id="testTrack">
+      <!-- Original -->
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"I was terrified of dentists my whole life. Dr. Mirza's team made me feel completely at ease. Got veneers and I can't stop smiling!"</p>
+        <div class="test-author">
+          <div class="test-avatar">AS</div>
+          <div><div class="test-name">Ayesha Siddiqui</div><div class="test-detail">Veneers Patient • Karachi</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"My Invisalign treatment finished 2 months early. The team is professional, punctual, and the results are absolutely stunning."</p>
+        <div class="test-author">
+          <div class="test-avatar">RK</div>
+          <div><div class="test-name">Rahim Khan</div><div class="test-detail">Invisalign Patient • Karachi</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Got two implants done here. The procedure was painless and the recovery was much faster than I expected. Highly recommend Dr. Hassan."</p>
+        <div class="test-author">
+          <div class="test-avatar">MN</div>
+          <div><div class="test-name">Maria Nawaz</div><div class="test-detail">Implants Patient • Karachi</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Took my 5-year-old to Dr. Amna. She was amazing — turned what I feared would be a nightmare into a fun adventure. My daughter asks to go back!"</p>
+        <div class="test-author">
+          <div class="test-avatar">FJ</div>
+          <div><div class="test-name">Fatima Javed</div><div class="test-detail">Parent of Pediatric Patient</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"The teeth whitening results blew me away. 8 shades whiter in one session. The booking was easy and the clinic is immaculate."</p>
+        <div class="test-author">
+          <div class="test-avatar">ZA</div>
+          <div><div class="test-name">Zaid Ahmed</div><div class="test-detail">Whitening Patient • Karachi</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"PureSmile gave me back my confidence. After years of hiding my smile, the crown + whitening combo transformed everything. Thank you!"</p>
+        <div class="test-author">
+          <div class="test-avatar">SB</div>
+          <div><div class="test-name">Sara Baig</div><div class="test-detail">Full Smile Makeover • Karachi</div></div>
+        </div>
+      </div>
+      <!-- Duplicate for infinite scroll -->
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"I was terrified of dentists my whole life. Dr. Mirza's team made me feel completely at ease. Got veneers and I can't stop smiling!"</p>
+        <div class="test-author">
+          <div class="test-avatar">AS</div>
+          <div><div class="test-name">Ayesha Siddiqui</div><div class="test-detail">Veneers Patient • Karachi</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"My Invisalign treatment finished 2 months early. The team is professional, punctual, and the results are absolutely stunning."</p>
+        <div class="test-author">
+          <div class="test-avatar">RK</div>
+          <div><div class="test-name">Rahim Khan</div><div class="test-detail">Invisalign Patient • Karachi</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Got two implants done here. The procedure was painless and the recovery was much faster than I expected. Highly recommend Dr. Hassan."</p>
+        <div class="test-author">
+          <div class="test-avatar">MN</div>
+          <div><div class="test-name">Maria Nawaz</div><div class="test-detail">Implants Patient • Karachi</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"Took my 5-year-old to Dr. Amna. She was amazing — turned what I feared would be a nightmare into a fun adventure. My daughter asks to go back!"</p>
+        <div class="test-author">
+          <div class="test-avatar">FJ</div>
+          <div><div class="test-name">Fatima Javed</div><div class="test-detail">Parent of Pediatric Patient</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"The teeth whitening results blew me away. 8 shades whiter in one session. The booking was easy and the clinic is immaculate."</p>
+        <div class="test-author">
+          <div class="test-avatar">ZA</div>
+          <div><div class="test-name">Zaid Ahmed</div><div class="test-detail">Whitening Patient • Karachi</div></div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p class="test-text">"PureSmile gave me back my confidence. After years of hiding my smile, the crown + whitening combo transformed everything. Thank you!"</p>
+        <div class="test-author">
+          <div class="test-avatar">SB</div>
+          <div><div class="test-name">Sara Baig</div><div class="test-detail">Full Smile Makeover • Karachi</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="booking-header reveal">
+      <div class="section-tag">Appointments</div>
+      <h2 class="section-title">Book Your Visit</h2>
+      <p class="section-subtitle">Fill in your details below and we'll confirm within 2 hours.</p>
+    </div>
+    <div class="form-steps reveal">
+      <div class="step active" id="step1">
+        <div class="step-circle">1</div>
+        <div class="step-label">Your Info</div>
+      </div>
+      <div class="step-line" id="line1"></div>
+      <div class="step" id="step2">
+        <div class="step-circle">2</div>
+        <div class="step-label">Service</div>
+      </div>
+      <div class="step-line" id="line2"></div>
+      <div class="step" id="step3">
+        <div class="step-circle">3</div>
+        <div class="step-label">Date & Time</div>
+      </div>
+    </div>
+    <div class="booking-form reveal">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="fname" placeholder="Ahmad Ali" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+92 300 1234567" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="ahmad@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Select Doctor</label>
+          <select id="doctor">
+            <option value="">Choose a specialist...</option>
+            <option>Dr. Fahad Mirza — Cosmetic & General</option>
+            <option>Dr. Sana Khurram — Orthodontics</option>
+            <option>Dr. Bilal Hassan — Oral Surgery</option>
+            <option>Dr. Amna Tariq — Pediatric</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Service Required</label>
+          <select id="service">
+            <option value="">Select a service...</option>
+            <option>Routine Checkup & Cleaning</option>
+            <option>Teeth Whitening</option>
+            <option>Invisible Aligners / Braces</option>
+            <option>Dental Implants</option>
+            <option>Porcelain Veneers</option>
+            <option>Crowns & Bridges</option>
+            <option>Root Canal Treatment</option>
+            <option>Tooth Extraction</option>
+            <option>Pediatric Dentistry</option>
+            <option>Emergency Dental Care</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="apptDate" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time Slot</label>
+          <div class="time-slots" id="timeSlots">
+            <button class="time-slot" onclick="selectTime(this)">9:00 AM</button>
+            <button class="time-slot" onclick="selectTime(this)">9:30 AM</button>
+            <button class="time-slot unavailable">10:00 AM</button>
+            <button class="time-slot" onclick="selectTime(this)">10:30 AM</button>
+            <button class="time-slot" onclick="selectTime(this)">11:00 AM</button>
+            <button class="time-slot unavailable">11:30 AM</button>
+            <button class="time-slot" onclick="selectTime(this)">12:00 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">2:00 PM</button>
+            <button class="time-slot unavailable">2:30 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">3:00 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">3:30 PM</button>
+            <button class="time-slot" onclick="selectTime(this)">4:00 PM</button>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Additional Notes (optional)</label>
+          <textarea id="notes" placeholder="Any specific concerns, allergies, or information we should know..."></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button class="btn-submit" onclick="submitForm()">Confirm Appointment ✓</button>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">🔒 Your information is secure and confidential</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-info reveal">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Visit Us or<br>Give Us a Call</h2>
+    <p class="section-subtitle">We're always here for you — whether it's an emergency or a routine query.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">Address</div>
+          <div class="ci-val">Plot 42, Clifton Block 5, Karachi, Sindh</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-val">+92 21 3580 1234</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📧</div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-val">hello@puresmile.pk</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🕐</div>
+        <div>
+          <div class="ci-label">Hours</div>
+          <div class="ci-val">Mon–Sat: 9 AM – 6 PM &nbsp;|&nbsp; Sun: 10 AM – 2 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="map-placeholder reveal">
+    <div class="map-bg"></div>
+    <div class="map-pin">
+      <div style="position: relative; display: inline-block;">
+        <div class="pin-pulse"></div>
+        <span style="font-size: 3rem; position: relative; z-index: 1;">📍</span>
+      </div>
+      <p>Clifton Block 5, Karachi</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">🦷</div>
+        <span class="logo-text">Pure<span>Smile</span></span>
+      </a>
+      <p>Transforming smiles and improving lives across Karachi since 2009. Modern dentistry with a human touch.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Teeth Whitening</a></li>
+        <li><a href="#">Invisible Aligners</a></li>
+        <li><a href="#">Dental Implants</a></li>
+        <li><a href="#">Veneers</a></li>
+        <li><a href="#">Root Canal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Patient Stories</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Book Appointment</a></li>
+        <li><a href="#">Emergency Care</a></li>
+        <li><a href="#">Insurance Info</a></li>
+        <li><a href="#">Patient Portal</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 PureSmile Dental Clinic. All rights reserved. | Karachi, Pakistan</div>
+    <div class="footer-socials">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">in</a>
+      <a href="#" class="social-btn">𝕏</a>
+      <a href="#" class="social-btn">▶</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <span class="modal-icon">🎉</span>
+    <div class="modal-title">Appointment Booked!</div>
+    <div class="modal-sub">Thank you! Your appointment request has been received. We'll confirm via WhatsApp or call within 2 hours.</div>
+    <button class="modal-close" onclick="closeModal()">Back to Homepage</button>
+  </div>
+</div>
+
+<script>
+// NAV scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// MOBILE MENU
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuOverlay = document.getElementById('menuOverlay');
+menuBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+  menuOverlay.classList.toggle('show');
+});
+menuOverlay.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  menuOverlay.classList.remove('show');
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuOverlay.classList.remove('show');
+  });
+});
+
+// TIME SLOT SELECTION
+let selectedTime = null;
+function selectTime(el) {
+  if (el.classList.contains('unavailable')) return;
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTime = el.textContent;
+  updateSteps();
+}
+
+// STEP INDICATOR
+function updateSteps() {
+  const fname = document.getElementById('fname').value;
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('apptDate').value;
+
+  const s1 = document.getElementById('step1');
+  const s2 = document.getElementById('step2');
+  const s3 = document.getElementById('step3');
+  const l1 = document.getElementById('line1');
+  const l2 = document.getElementById('line2');
+
+  if (fname) {
+    s1.classList.add('done'); s1.classList.remove('active');
+    s2.classList.add('active');
+    l1.classList.add('done');
+  } else {
+    s1.classList.remove('done'); s1.classList.add('active');
+    s2.classList.remove('active');
+    l1.classList.remove('done');
+  }
+  if (service) {
+    s2.classList.add('done'); s2.classList.remove('active');
+    s3.classList.add('active');
+    l2.classList.add('done');
+  } else {
+    s2.classList.remove('done');
+    s3.classList.remove('active');
+    l2.classList.remove('done');
+  }
+  if (date && selectedTime) {
+    s3.classList.add('done'); s3.classList.remove('active');
+  } else {
+    s3.classList.remove('done');
+  }
+}
+
+document.getElementById('fname').addEventListener('input', updateSteps);
+document.getElementById('service').addEventListener('change', updateSteps);
+document.getElementById('apptDate').addEventListener('change', updateSteps);
+
+// Set min date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('apptDate').setAttribute('min', today);
+
+// FORM SUBMIT
+function submitForm() {
+  const name = document.getElementById('fname').value;
+  const phone = document.getElementById('phone').value;
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('apptDate').value;
+  if (!name || !phone || !service || !date || !selectedTime) {
+    highlightErrors(!name, !phone, !service, !date);
+    return;
+  }
+  document.getElementById('modal').classList.add('show');
+}
+
+function highlightErrors(n, p, s, d) {
+  if (n) shake('fname');
+  if (p) shake('phone');
+  if (s) shake('service');
+  if (d) shake('apptDate');
+}
+
+function shake(id) {
+  const el = document.getElementById(id);
+  el.style.borderColor = 'rgba(236,72,153,0.6)';
+  el.style.boxShadow = '0 0 0 3px rgba(236,72,153,0.15)';
+  setTimeout(() => {
+    el.style.borderColor = '';
+    el.style.boxShadow = '';
+  }, 2500);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
